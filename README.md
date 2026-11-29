@@ -1,17 +1,22 @@
-# Binary to BCD conversion
+### bin2bcd
 
-[![Crates.io][crates-badge]][crates-url]
-[![MIT licensed][mit-badge]][mit-url]
-[![Apache 2.0 licensed][apache-badge]][apache-url]
-[![Contributor Covenant][coc-badge]](https://github.com/wisbery/double-dabble/blob/main/CODE_OF_CONDUCT.md)
+[![crates.io][crates-badge]][crates-url]
+![build][build-badge]
+[![docs][docs-badge]][docs-url]
+![coverage][cov-badge]
+![license][license-badge]
+![human][human-badge]
 
 [crates-badge]: https://img.shields.io/crates/v/bin2bcd.svg
 [crates-url]: https://crates.io/crates/bin2bcd
-[mit-badge]: https://img.shields.io/badge/License-MIT-blue.svg
-[mit-url]: https://github.com/wisbery/double-dabble/blob/main/LICENSE-MIT
-[apache-badge]: https://img.shields.io/badge/License-Apache%202.0-blue.svg
-[apache-url]: https://github.com/wisbery/double-dabble/blob/main/LICENSE-APACHE
-[coc-badge]: https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg
+[build-badge]: https://github.com/EngosSoftware/double-dabble/actions/workflows/build.yml/badge.svg
+[docs-badge]: https://docs.rs/bin2bcd/badge.svg
+[docs-url]: https://docs.rs/bin2bcd
+[cov-badge]: https://img.shields.io/badge/coverage-0%25-21B577.svg
+[license-badge]: https://img.shields.io/badge/license-MIT_OR_Apache--2.0-9370DB.svg
+[human-badge]: https://img.shields.io/badge/made_by-HUMAN-F5DEB3.svg
+
+# Binary to BCD conversion
 
 ## Overview
 
@@ -21,13 +26,14 @@ Rust implementation of binary to BCD and BCD to binary conversions using double-
 
 Licensed under either of
 
-- [MIT license](https://opensource.org/licenses/MIT) ([LICENSE-MIT](https://github.com/wisbery/double-dabble/blob/main/LICENSE-MIT)), or
-- [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0) ([LICENSE-APACHE](https://github.com/wisbery/double-dabble/blob/main/LICENSE-APACHE))
+- [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0)
+  ([LICENSE-APACHE](LICENSE-APACHE) and [NOTICE](NOTICE))
+- [MIT license](https://opensource.org/licenses/mit)
+  ([LICENSE-MIT](LICENSE-MIT))
 
 at your option.
 
 ## Contribution
 
-All contributions intentionally submitted for inclusion in the work by you,
+Any contributions intentionally submitted for inclusion in the work by you,
 shall be dual licensed as above, without any additional terms or conditions.
-

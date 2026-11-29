@@ -1,0 +1,78 @@
+.note These task definitions require TaskCommander.
+      Install it using .cargo
+      `cargo install task-commander`
+
+.vars
+  .RUST_TOOLCHAIN +1.85.0
+  .RUST_NIGHTLY +nightly
+
+.tasks
+
+  .all
+    .task clean
+    .task build
+    .task clippy
+    .task pedantic
+    .task test
+    .task doc
+    .task cov
+
+  .bench
+    .desc Runs benchmarks
+    .cmd cargo {{RUST_NIGHTLY}} bench
+
+  .build
+    .desc Builds in debug mode
+    .cmd cargo {{RUST_TOOLCHAIN}} build
+
+  .clean
+    .desc Cleans all targets
+    .cmd cargo {{RUST_TOOLCHAIN}} clean
+
+  .clippy
+    .desc Runs clippy for all targets
+    .cmd cargo {{RUST_NIGHTLY}} clippy --all-targets -- -D warnings
+
+  .cov
+    .desc Generates code coverage report in text format
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov --no-cfg-coverage
+
+  .cov-html
+    .desc Generates code coverage report in HTML format
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov --no-cfg-coverage --html
+
+  .cov-html-open
+    .desc Generates code coverage report in HTML and opens in browser
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov --no-cfg-coverage --html --open
+
+  .cov-badge
+    .desc Generates code coverage badge
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov clean
+    .cmd cargo {{RUST_TOOLCHAIN}} llvm-cov --no-cfg-coverage --json --summary-only | coverio --tag cov-badge
+
+  .doc
+    .desc Generates documentation
+    .cmd cargo {{RUST_TOOLCHAIN}} doc --no-deps
+
+  .doc-open
+    .desc Generates documentation and opens it in browser
+    .cmd cargo {{RUST_TOOLCHAIN}} doc --no-deps --open
+
+  .fmt
+    .desc Runs code formatter
+    .cmd cargo {{RUST_TOOLCHAIN}} fmt
+
+  .pedantic
+    .desc Runs pedantic linter
+    .cmd cargo {{RUST_NIGHTLY}} clippy --all-targets -- -D warnings -W clippy::pedantic -W clippy::nursery -W clippy::cargo
+
+  .test
+    .desc Runs tests in debug mode
+    .cmd cargo {{RUST_TOOLCHAIN}} test
+
+  .testn
+    .desc Runs tests in debug mode using nextest
+    .cmd cargo {{RUST_TOOLCHAIN}} nextest run
